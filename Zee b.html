@@ -67,7 +67,23 @@
   }
 
   #hero {
-    background: radial-gradient(circle at 50% 30%, var(--blush) 0%, var(--cream) 70%);
+    position: relative;
+    background:
+      linear-gradient(rgba(36, 19, 25, 0.42), rgba(36, 19, 25, 0.42)),
+      url('photo_3_2026-08-06_22-52-33.jpg') center center / cover no-repeat;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(74,44,52,0.15) 0%, rgba(74,44,52,0.45) 100%);
+    z-index: 0;
+  }
+
+  #hero > * {
+    position: relative;
+    z-index: 1;
   }
 
   .eyebrow,
@@ -81,20 +97,26 @@
     margin-bottom: 1.2rem;
   }
 
+  #hero .eyebrow {
+    color: var(--cream);
+  }
+
   h1.name {
     font-family: 'Petit Formal Script', cursive;
     font-size: clamp(3.5rem, 12vw, 8rem);
-    color: var(--rose-deep);
+    color: var(--cream);
     font-weight: 400;
     line-height: 1;
+    text-shadow: 0 8px 20px rgba(36, 19, 25, 0.45);
   }
 
   .subtitle {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-    color: var(--plum);
+    color: var(--cream);
     margin-top: 1.2rem;
+    text-shadow: 0 4px 10px rgba(36, 19, 25, 0.35);
   }
 
   .scroll-cue {
@@ -103,8 +125,9 @@
     font-size: 0.7rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--rose-mid);
+    color: var(--cream);
     animation: bob 2.5s ease-in-out infinite;
+    text-shadow: 0 2px 8px rgba(36, 19, 25, 0.35);
   }
 
   @keyframes bob {
@@ -510,7 +533,7 @@
 </section>
 
 <section id="footer">
-  <p class="footer-mark">Happy Birthday My Love</p>
+  <p class="footer-mark">Happy Birthday My Love❤️</p>
   <p class="footer-sub">August 7th, made just for you</p>
 </section>
 
