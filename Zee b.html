@@ -72,8 +72,7 @@
 
   .eyebrow,
   .care-eyebrow,
-  .reasons-eyebrow,
-  .music-eyebrow {
+  .reasons-eyebrow {
     font-family: 'Jost', sans-serif;
     letter-spacing: 0.35em;
     text-transform: uppercase;
@@ -204,8 +203,7 @@
   .popup-sub,
   .msg-text,
   .care-body,
-  .reason-text,
-  .music-note {
+  .reason-text {
     font-family: 'Cormorant Garamond', serif;
   }
 
@@ -255,8 +253,7 @@
   }
 
   .care-heading,
-  .reasons-heading,
-  .music-heading {
+  .reasons-heading {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(1.8rem, 4vw, 2.8rem);
     font-weight: 500;
@@ -326,55 +323,6 @@
     font-size: 1.05rem;
     line-height: 1.7;
     color: #6b4650;
-  }
-
-  #music {
-    background: var(--plum);
-    color: var(--cream);
-  }
-
-  .music-heading { max-width: 720px; }
-
-  .music-note {
-    font-size: clamp(1rem, 2vw, 1.25rem);
-    max-width: 640px;
-    line-height: 1.8;
-    margin-top: 1.5rem;
-    color: var(--rose-mid);
-  }
-
-  .music-controls {
-    margin-top: 2.5rem;
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .music-btn {
-    border: 1px solid var(--rose-mid);
-    background: rgba(253, 248, 245, 0.04);
-    color: var(--cream);
-    padding: 0.9rem 1.6rem;
-    font-family: 'Jost', sans-serif;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    cursor: pointer;
-    transition: background 0.3s ease, transform 0.3s ease;
-  }
-
-  .music-btn:hover {
-    background: rgba(217,138,148,0.16);
-    transform: translateY(-1px);
-  }
-
-  .music-status {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    color: var(--rose-mid);
-    font-size: 1rem;
   }
 
   #message { background: var(--cream); }
@@ -536,17 +484,6 @@
   </div>
 </section>
 
-<section id="music">
-  <p class="music-eyebrow">birthday song</p>
-  <h2 class="music-heading">Birthday Dua Nasheed</h2>
-  <p class="music-note">Put an audio file named Birthday Dua Nasheed.mp3 in this same folder, and the button below will play it on demand. I kept it button-driven so it works properly on phones and browsers that block autoplay.</p>
-  <div class="music-controls">
-    <button class="music-btn" id="musicBtn" type="button">Play Birthday Dua Nasheed</button>
-    <span class="music-status" id="musicStatus">No track playing yet</span>
-  </div>
-  <audio id="birthdayAudio" preload="auto" src="Birthday%20Dua%20Nasheed.mp3"></audio>
-</section>
-
 <section id="message">
   <div class="msg-mark">"</div>
   <p class="msg-text">
@@ -635,31 +572,6 @@
     document.getElementById('cd-m').textContent = String(minutes).padStart(2, '0');
     document.getElementById('cd-s').textContent = String(seconds).padStart(2, '0');
   }
-
-  const musicButton = document.getElementById('musicBtn');
-  const musicStatus = document.getElementById('musicStatus');
-  const birthdayAudio = document.getElementById('birthdayAudio');
-
-  function updateMusicState(isPlaying) {
-    musicButton.textContent = isPlaying ? 'Pause Birthday Dua Nasheed' : 'Play Birthday Dua Nasheed';
-    musicStatus.textContent = isPlaying ? 'Playing Birthday Dua Nasheed' : 'No track playing yet';
-  }
-
-  musicButton.addEventListener('click', async () => {
-    try {
-      if (birthdayAudio.paused) {
-        await birthdayAudio.play();
-        updateMusicState(true);
-      } else {
-        birthdayAudio.pause();
-        updateMusicState(false);
-      }
-    } catch (error) {
-      musicStatus.textContent = 'Add Birthday Dua Nasheed.mp3 to this folder, then press play again.';
-    }
-  });
-
-  birthdayAudio.addEventListener('ended', () => updateMusicState(false));
 
   updateCountdown();
   setInterval(updateCountdown, 1000);
