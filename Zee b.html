@@ -538,13 +538,13 @@
 
 <section id="music">
   <p class="music-eyebrow">birthday song</p>
-  <h2 class="music-heading">Add the song you want, and this page will play it on demand.</h2>
-  <p class="music-note">Put an audio file named birthday-song.mp3 in this same folder, or replace the source below with your own track link. I kept it button-driven so it works properly on phones and browsers that block autoplay.</p>
+  <h2 class="music-heading">Birthday Dua Nasheed</h2>
+  <p class="music-note">Put an audio file named Birthday Dua Nasheed.mp3 in this same folder, and the button below will play it on demand. I kept it button-driven so it works properly on phones and browsers that block autoplay.</p>
   <div class="music-controls">
-    <button class="music-btn" id="musicBtn" type="button">Play song</button>
+    <button class="music-btn" id="musicBtn" type="button">Play Birthday Dua Nasheed</button>
     <span class="music-status" id="musicStatus">No track playing yet</span>
   </div>
-  <audio id="birthdayAudio" preload="auto" src="birthday-song.mp3"></audio>
+  <audio id="birthdayAudio" preload="auto" src="Birthday%20Dua%20Nasheed.mp3"></audio>
 </section>
 
 <section id="message">
@@ -641,8 +641,8 @@
   const birthdayAudio = document.getElementById('birthdayAudio');
 
   function updateMusicState(isPlaying) {
-    musicButton.textContent = isPlaying ? 'Pause song' : 'Play song';
-    musicStatus.textContent = isPlaying ? 'Playing your birthday song' : 'No track playing yet';
+    musicButton.textContent = isPlaying ? 'Pause Birthday Dua Nasheed' : 'Play Birthday Dua Nasheed';
+    musicStatus.textContent = isPlaying ? 'Playing Birthday Dua Nasheed' : 'No track playing yet';
   }
 
   musicButton.addEventListener('click', async () => {
@@ -655,7 +655,7 @@
         updateMusicState(false);
       }
     } catch (error) {
-      musicStatus.textContent = 'Add birthday-song.mp3 to this folder, then press play again.';
+      musicStatus.textContent = 'Add Birthday Dua Nasheed.mp3 to this folder, then press play again.';
     }
   });
 
